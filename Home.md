@@ -17,5 +17,5 @@ and he pulled,
 
 and he pushed,
 
-and he pulled and he pushed but it did not merge
+and he pulled and he pushed but he did not merge
 ```
