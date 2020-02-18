@@ -1,3 +1,21 @@
 ## The Unofficial CHCAA Developer Wiki ## 
 
-A meaningless statement sometimes referred to as a "Philbiner" after Deputy White House Counsel Patrick Philbin, posits nothing of substance with which one could agree or disagree. In the context of logical arguments, the inclusion of a meaningless statement in the premises will undermine the validity of the argument since that premise can neither be true nor false.
+Demo for a best practice wiki for employees at the CHCAA.
+
+```
+No, no, no, Mr. Wolf I will not let you commit."
+
+So he pulled,
+
+and he pushed,
+
+and he pulled,
+
+and he pushed,
+
+and he pulled,
+
+and he pushed,
+
+and he pulled and he pushed but it did not merge
+```
