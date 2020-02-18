@@ -4,7 +4,7 @@ Credit to [Dale Sande](https://gist.github.com/blackfalcon/8428401)
 
 When working with Git, there are two prevailing workflows are [Gitflow][gitflow] and [feature branches][feature].
 
-## Basic branching
+## Basic branching ##
 
 When working in a decentralized workflow, the concepts can be simple. `master` represents the official history and should always deployable. With each new scope of work, aka feature, a developer creates a new branch. For clarity, make sure to use descriptive names like `transaction-fail-message` or `github-oauth` for your branches.
 
@@ -14,7 +14,7 @@ That being said, there are times when a single branch will be needed to deliver 
 
 Before you create a branch, always be sure you have all the upstream changes from the `origin/master` branch. 
 
-### Make sure you are on master
+### Make sure you are on master ###
 
 Before I pull, I make sure I am on the right branch. I have GIT Bash autocompletion installed, so this is clear from the prompt. Otherwise, the following command is good to know to list out the branches I have locally as well as designate which branch I am currently on. 
 
@@ -43,7 +43,7 @@ This command will create a new branch from `master` as well as check out out tha
       master
     * my-new-feature-branch
 
-### Do you have to be on master to branch from master?
+### Do you have to be on master to branch from master? ###
 
 No. There is a command that allows me to create a new branch from any other branch while having checked out yet another branch. WAT?!
 
@@ -53,7 +53,7 @@ In that example, say I was in branch  `github-oauth` and I needed to create a ne
 
 This is a nice command, but make sure you understand what you are doing before you do this. Creating bad branches can cause a real headache when trying to merge back into master. 
 
-## Some files should be ignored 
+## Some files should be ignored ###
 
 In any Git project, you will find a .gitignore file. This is a simple registry file where you can list the files you DO NOT want to commit to the repo. This would be any files that contain secret information like keys and tokens or any sensitive server configurations. 
 
@@ -73,13 +73,13 @@ After running the command, you should see that `config.yml` is still in the dire
 
 	$ git ls-tree -r master --name-only
 
-## Branch management
+## Branch management ##
 
 When I am working on my new feature branch, it is a good idea to commit often. This allows me to move forward without fear that if something goes wrong, or you have to back out for some reason, I don't lose too much work. Think of committing like that save button habit you have so well programed into you. 
 
 Each commit also tells a little bit about what I just worked on. That's important when other devs on the team are reviewing my code. It's better to have more commits with messages that explain the step versus one large commit that glosses over important details. 
 
-### Commit your code
+### Commit your code ###
 
 As I am creating changes in my project, these are all unseated updates. With each commit there most likely will be additions, and there will also be deletions from time to time. To get a baring of the updates I have made, let's get the status.
 
@@ -116,7 +116,7 @@ A good subject example would be:
 Comments are cheap. For more on how to write expressive commit messages, read [5 Useful Tips For A Better Commit Message][thoughtbot].
 
 
-## Push your branch
+## Push your branch ##
 
 When working with feature branches on a team, it is typically not appropriate to merge your own code into master. Although this is up to your team as to best manage, the norm is usually to make pull requests. Pull requests require that you push your branch to the remote repo.
 
@@ -126,7 +126,7 @@ To push the new feature branch to the remote repo, simply do the following:
     
 As far as Git is concerned, there is no real difference between `master` and a feature branch. So, all the identical Git features apply. 
 
-### My branch was rejected?
+### My branch was rejected? ###
 
 There is a special case when working on a team and the feature branch being pushed is out of sync with the remote. To address this is pretty simple with the following command: 
 
@@ -134,7 +134,7 @@ There is a special case when working on a team and the feature branch being push
     
 This will fetch and merge any changes on the remote repo into the local feature branch with all the changes addressing any issues with diffs in the branch's history, now allowing you to push. 
 
-## Working on remote feature branches
+## Working on remote feature branches ##
 
 When I am creating the feature branch, this is all pretty simple. But when I need to work on a co-workers branch, there are a few additional steps that I follow. 
 
@@ -150,7 +150,7 @@ To keep my local repo 100% in sync with deleted remote branches, I make use of t
     
 The `-p` or `--prune` flag, after fetching, will remove any remote-tracking branches which no longer exist. 
 
-### Switching to a new remote feature branch
+### Switching to a new remote feature branch ###
 
 Doing a `git pull` or `git fetch` will update my local repo's index of remote branches. As long as co-workers have pushed their branch, my local repo will have knowledge of that feature branch. 
 
@@ -162,7 +162,7 @@ The process of making a remote branch a local branch to work on is easy, simply 
     
 This command will pull its knowledge of the remote branch and create a local instance to work on. 
 
-## Keeping current with the master branch
+## Keeping current with the master branch ##
 
 Depending on how long you have been working with your feature branch and how large your dev team is, the `master` branch of your project may be really out of sync from where you created your feature branch. 
 
@@ -191,13 +191,13 @@ $ git push origin my-feature-branch --force   /* force update the remote
 
 And that's it. This process will ensure that you have the latest version of `master` then take the commits from your feature branch, temporarily unset them, move to the newest head of the `master` branch and then re-commit them. As long as there are no conflicts, there should be no issues. 
 
-### Force push? But ...
+### Force push? But ... ###
 
 Yes, there are those who are not fans of force pushing, but in the case of a feature branch, this is ok. Now force pushing to `master`, well, that's a really bad idea. 
 
 When performing operations like rebasing you are in effect changing the branch's history. When you do this, you can't simply push to the remote as the histories are in conflict, so you will get rejected. To address this, adding the `--force` flag to force push tells the remote to ignore that error and replace the previous history with the new one you just created. 
 
-### Conflicts 
+### Conflicts ###
 
 In the worst-case scenario, there is a conflict. This would happen even if you did the pull directly from `master` into the feature branch. To resolve a conflict, read the error report in the command prompt. This will tell you what file has a conflict and where. 
 
@@ -217,7 +217,7 @@ If for any reason you get stuck inside a rebase that you simply can't make sense
 
 As long as there are no other issues, the rebase will continue and then complete with an output of the updates. 
 
-## The Pull Request
+## The Pull Request ##
 
 The pull request is where the rubber meets the road. As stated previously, one of the key points of the feature branch workflow is that the developer who wrote the code does not merge the code with `master` until there has been through a peer review. Leveraging Github's pull request features, once you have completed the feature branch and pushed it to the repo, there will be an option to review the diff and create a pull request. 
 
@@ -238,11 +238,11 @@ The squash and merge process is interesting as this will compact all the commits
 
 Lastly, there is the rebase and merge. Showing my preference for rebasing earlier, I am definitely a fan of this merge action. This will do exactly what I explained earlier. It will take all the commits of the feature branch and reset them to the latest head of the `master` branch. If you did a rebase on the feature branch prior to creating a pull request, this process will be seamless and in the end, the most healthy for the project's history.  
 
-## Shortcuts using aliases
+## Shortcuts using aliases ##
 
 There are some steps in there that we should just be doing all the time. What about making a single command alias that will cycle through all these commands just so we know things are always in good shape? Yup, we can do that. 
 
-### In Bash
+### In Bash ##
 
 Using Git and Bash is like using a zipper and pants. They just go together. Creating a Bash alias is extremely simple. From your Terminal, enter
 
@@ -258,15 +258,7 @@ The alias `dskil` is useful for removing annoying `.DS_Store` files. You should 
 
 With this in your `.bash_profile`, you simply need to enter `refresh` in the command line and POW! 
 
-### In Powershell
-
-If you are on Windows and using Powershell, you can use the same aliases, but the set up is different. The article [Windows PowerShell Aliases][WinPower] is a good tutorial of the process. 
-
-## Summary
-
-Following this simple workflow has helped keep my projects clean and `Git hell` free. I hope it serves you well too. 
-
-But ... the story doesn't end here. Well, the post does, but the story does not. There are many more advanced features that your team can use. Outside of that, for more in-depth learning on Git, I invite you to read the [Git book][gitbook], it's free and contains awesome learning. 
+## Resources ##
 
 [git-auto]: https://gist.github.com/ivanoats/1823034
 [ignorefiles]: https://help.github.com/en/github/using-git/ignoring-files
