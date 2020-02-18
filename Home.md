@@ -1,6 +1,6 @@
 ## The Unofficial CHCAA Developer Wiki ## 
 
-Demo for a best practice wiki for employees at the CHCAA.
+Best practice wiki for employees at the CHCAA.
 
 ```
 No, no, no, Mr. Wolf I will not let you commit."
