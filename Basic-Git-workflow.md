@@ -1,4 +1,6 @@
-## Git-workflow or feature branching
+## Git-workflow or feature branching ##
+
+Credit to [Dale Sande](https://gist.github.com/blackfalcon/8428401)
 
 When working with Git, there are two prevailing workflows are [Gitflow][gitflow] and [feature branches][feature].
 
