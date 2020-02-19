@@ -20,15 +20,19 @@ The checked out branch will have a `*` before the name. If the return designates
 $ git checkout master
 ```
    
-Once on master and ready to pull updates, I use the following:
+Once on master and ready to pull updates, use the following:
 
-    $ git pull origin master
-    
+```sh
+$ git pull origin master
+```
+   
 Depending on your setup, you may even be able to run only the following:
 
-    $ git pull
+```
+$ git pull
+```
 
-The `git pull` command combines two other commands, `git fetch` and `git merge`. When doing a `fetch` the resulting commits are stored as a remote branch allowing you to review the changes before merging. Merging, on the other hand, can involve additional steps and flags in the command, but more on that later. For now, I'll stick with `git pull`.
+The `git pull` command combines two other commands, `git fetch` and `git merge`. When doing a `fetch` the resulting commits are stored as a remote branch allowing you to review the changes before merging. Merging, on the other hand, can involve additional steps and flags in the command, but more on that later. For now, stick with `git pull`.
 
 Now that I am all up to date with the remote repo, I'll create a branch. For efficiency, I will use the following:
 
