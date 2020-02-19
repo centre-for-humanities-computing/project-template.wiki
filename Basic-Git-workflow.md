@@ -4,20 +4,22 @@ When working in a decentralized workflow, the concepts can be simple. `master` r
 
 Although you may have a feature like `Momentum-Optimizer`, it may not be appropriate to create a feature branch at this level, there is too much work to be done. It may better to break these large deliverables down to smaller bits of work that can be continuously integrated into the project. Remember, __commit early and often__. 
 
-Before you create a branch, always be sure you have all the upstream changes from the `origin/master` branch. 
-
-[Git Commit Guidelines](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#commit)
+Before you create a branch, always be sure you have all the upstream changes from the `origin/master` branch.
 
 ### Make sure you are on master ###
 
-Before I pull, I make sure I am on the right branch. I have GIT Bash autocompletion installed, so this is clear from the prompt. Otherwise, the following command is good to know to list out the branches I have locally as well as designate which branch I am currently on. 
+Before you pull, make sure you are on the right branch. Use the following command to list the local branches and designate which branch you are currently on.
 
-    $ git branch
-    
+```sh
+$ git branch
+```
+
 The checked out branch will have a `*` before the name. If the return designates anything other then `master` then switch to master
 
-    $ git checkout master
-    
+```
+$ git checkout master
+```
+   
 Once on master and ready to pull updates, I use the following:
 
     $ git pull origin master
