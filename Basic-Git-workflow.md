@@ -48,11 +48,13 @@ This command will create a new branch from `master` as well as check out that ne
 ```
 ### Do you have to be on master to branch from master? ###
 
-No. There is a command that allows me to create a new branch from any other branch while having checked out yet another branch. WAT?!
+No. There is a command that allows you to create a new branch from any other branch while having checked out yet another branch.
 
-    $ git checkout -b transaction-fail-message master
+```sh
+$ git checkout -b gamma-scalar master
+```
     
-In that example, say I was in branch  `github-oauth` and I needed to create a new branch and then check out the new branch? By adding `master` at the end of that command, Git will create a new branch from master and then move me (check out) to that new branch. 
+In that example, say you were in branch  `nesterov-acceleration` and you needed to create a new branch and then check out the new branch? By adding `master` at the end of that command, Git will create a new branch from master and then move you (check out) to that new branch. 
 
 This is a nice command, but make sure you understand what you are doing before you do this. Creating bad branches can cause a real headache when trying to merge back into master. 
 
