@@ -1,14 +1,8 @@
-## Git-workflow or feature branching ##
-
-Credit to [Dale Sande](https://gist.github.com/blackfalcon/8428401)
-
-When working with Git, there are two prevailing workflows are [Gitflow][gitflow] and [feature branches][feature].
-
 ## Basic branching ##
 
-When working in a decentralized workflow, the concepts can be simple. `master` represents the official history and should always deployable. With each new scope of work, aka feature, a developer creates a new branch. For clarity, make sure to use descriptive names like `transaction-fail-message` or `github-oauth` for your branches.
+When working in a decentralized workflow, the concepts can be simple. `master` represents the official history and should always deployable. With each new scope of work, aka feature, a developer creates a new branch. For clarity, make sure to use descriptive names like `train-test-split` or `nesterov-acceleration` for your branches.
 
-Although you may have a feature like 'user login and registration`, it may not be appropriate to create a feature branch at this level, there is too much work to be done. It may better to break these large deliverables down to smaller bits of work that can be continuously integrated into the project. Remember, commit early and often. 
+Although you may have a feature like `Momentum-Optimizer`, it may not be appropriate to create a feature branch at this level, there is too much work to be done. It may better to break these large deliverables down to smaller bits of work that can be continuously integrated into the project. Remember, __commit early and often__. 
 
 That being said, there are times when a single branch will be needed to deliver a large feature or prepare for a release. In this scenario, I'd suggest reading over the [Git Commit Guidelines](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#commit) created by the Angular team at Google. As they put it, it is a series of '... precise rules over how our git commit messages can be formatted'. As of late, I make heavy use of these commit message guidelines in all the projects I am working on. 
 
