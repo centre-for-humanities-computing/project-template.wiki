@@ -34,15 +34,18 @@ $ git pull
 
 The `git pull` command combines two other commands, `git fetch` and `git merge`. When doing a `fetch` the resulting commits are stored as a remote branch allowing you to review the changes before merging. Merging, on the other hand, can involve additional steps and flags in the command, but more on that later. For now, stick with `git pull`.
 
-Now that I am all up to date with the remote repo, I'll create a branch. For efficiency, I will use the following:
+Now that you are all up to date with the remote repo, create a branch. For efficiency, use the following:
 
-    $ git checkout -b my-new-feature-branch
+```sh
+$ git checkout -b some-feature-branch
+```
     
-This command will create a new branch from `master` as well as check out out that new branch at the same time. Doing a `git branch` here again will list out the branches in my local repo and place a `*` before the branch that is checked out.  
+This command will create a new branch from `master` as well as check out that new branch at the same time. Doing a `git branch` here again will list out the branches in your local repo and place a `*` before the branch that is checked out.  
 
-      master
-    * my-new-feature-branch
-
+```sh
+  master
+* some-feature-branch
+```
 ### Do you have to be on master to branch from master? ###
 
 No. There is a command that allows me to create a new branch from any other branch while having checked out yet another branch. WAT?!
