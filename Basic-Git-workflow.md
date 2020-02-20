@@ -61,65 +61,79 @@ This is a nice command, but make sure you understand what you are doing before y
 ## Some files should be ignored ###
 
 In any Git project, you will find a .gitignore file. This is a simple registry file where you can list the files you DO NOT want to commit to the repo. This would be any files that contain secret information like keys and tokens or any sensitive server configurations. 
+ 
+If a resource has already been added to Git's control, adding it later to the .gitignore file will not ignore that file. The thing to remember here is that the intention is to remove the file from Git control, but not from disk. To do this, use the following command:
 
-To read more about the basics of a .gitignore file, read [ignoring files][ignorefiles] from the Github site. 
+```sh
+$ git rm --cached <filename>
+```
+For example, say you had a directory with the filed `train_mdl.py` and then the file `input.dat`, but the data file had a lot of secret info and it was accidentally added to the Git version control. 
 
-The only thing I want to mention is if a resource has already been added to Git's control, adding it later to the .gitignore file will not ignore that file. The thing to remember here is that the intention is to remove the file from Git control, but not from disk. To do this, use the following command:
+In the `.gitignore` file, first  would add `input.dat` then in the command prompt, run the following command:
 
-	$ git rm --cached <filename>
+```
+$ git rm --cached input.dat
+```
 
-For example, say we had a directory with the filed `index.html` and then the file `config.yml`, but the config file had a lot of secret info and it was accidentally added to the Git version control. 
+After running the command, you should see that `input.dat` is still in the directory, but running the following command, you would see that it is NOT being tracked by Git:
 
-In the `.gitignore` file, first we would add `config.yml` then in the command prompt, run the following command:
-
-	$ git rm --cached config.yml
-
-After running the command, you should see that `config.yml` is still in the directory, but running the following command, you would see that it is NOT being tracked by Git:
-
-	$ git ls-tree -r master --name-only
+```
+$ git ls-tree -r master --name-only
+```
 
 ## Branch management ##
 
-When I am working on my new feature branch, it is a good idea to commit often. This allows me to move forward without fear that if something goes wrong, or you have to back out for some reason, I don't lose too much work. Think of committing like that save button habit you have so well programed into you. 
+When you am working on a new feature branch, it is a good idea to commit often. This allows you to move forward without fear that if something goes wrong, or you have to back out for some reason, you don't lose too much work. Think of committing like that save button habit you have so well programed into you. 
 
-Each commit also tells a little bit about what I just worked on. That's important when other devs on the team are reviewing my code. It's better to have more commits with messages that explain the step versus one large commit that glosses over important details. 
+Each commit also tells a little bit about what you just worked on. That's important when other devs on the team are reviewing my code. It's better to have more commits with messages that explain the step versus one large commit that glosses over important details. 
 
 ### Commit your code ###
 
-As I am creating changes in my project, these are all unseated updates. With each commit there most likely will be additions, and there will also be deletions from time to time. To get a baring of the updates I have made, let's get the status.
+As you are creating changes in a project, these are all unseated updates. With each commit there most likely will be additions, and there will also be deletions from time to time. To get a baring of the updates I have made, let's get the status.
 
-    $ git status
+```
+$ git status
+```
     
 This command will give you a list of all the updated, added and deleted files. 
 
-To add files, I can add them individually or I can add all at once. From the root of the project I can use:
+To add files, you can add them individually or you can add all at once. From the root of the project you can use:
 
-    $ git add .
+```
+$ git add .
+```
+ 
+In order to remove deleted files from the version control, you can again either remove individually or from the root address them all like so:
+
+```
+$ git add -u
+```
+
+You can use the following command to address all additions and deletions. 
+
+```
+$ git add --all
+```
     
-In order to remove deleted files from the version control, I can again either remove individually or from the root address them all like so:
+All the preceding commands will stage the updates for commitment. If you run a `git status` at this point, you will see my updates presented differently, typically under the heading of `Changes to be committed:`. At this point, the changes are only staged and not yet committed to the branch. The next step is to commit with a message. To commit, I suggest that you use the following message template:
 
-    $ git add -u
-
-I'm lazy, I don't want to think, so I make heavy use of the following command to address all additions and deletions. 
-
-    $ git add --all
-    
-All the preceding commands will stage the updates for commitment. If I run a `git status` at this point, I will see my updates presented differently, typically under the heading of `Changes to be committed:`. At this point, the changes are only staged and not yet committed to the branch. The next step is to commit with a message. Here is where I lean on the Angular style commit messages linked to above. To commit, do the following:
-
-    $ git commit -m "<type>(<scope>): <subject>"
+```
+$ git commit -m "<type>(<scope>): <subject>"
+```
     
 It is considered best to illustrate your comment in the tense that this will do something to the code. It didn't do something in the past and it won't do something in the future. The commit is doing something now. 
 
 A bad subject example would be:
 
-    $ git commit -m "fixed bug with login feature"
+```
+$ git commit -m "fixed bug with login feature"
+```
 
 A good subject example would be:
 
-    $ git commit -m "update app config to address login bug" 
-    
-Comments are cheap. For more on how to write expressive commit messages, read [5 Useful Tips For A Better Commit Message][thoughtbot].
-
+```
+$ git commit -m "update app config to address login bug" 
+```
 
 ## Push your branch ##
 
@@ -127,31 +141,38 @@ When working with feature branches on a team, it is typically not appropriate to
 
 To push the new feature branch to the remote repo, simply do the following: 
 
-    $ git push origin my-new-feature-branch
-    
+```
+$ git push origin some-feature-branch
+```    
+
 As far as Git is concerned, there is no real difference between `master` and a feature branch. So, all the identical Git features apply. 
 
 ### My branch was rejected? ###
 
 There is a special case when working on a team and the feature branch being pushed is out of sync with the remote. To address this is pretty simple with the following command: 
 
-    $ git pull origin my-new-feature-branch
-    
+```
+$ git pull origin some-feature-branch
+``` 
 This will fetch and merge any changes on the remote repo into the local feature branch with all the changes addressing any issues with diffs in the branch's history, now allowing you to push. 
 
 ## Working on remote feature branches ##
 
-When I am creating the feature branch, this is all pretty simple. But when I need to work on a co-workers branch, there are a few additional steps that I follow. 
+When you are creating the feature branch, this is all pretty simple. But when you need to work on a co-workers branch, there are a few additional steps that I follow. 
 
 ### Tracking remote branches
 
-My local `.git/` directory will, of course, manage all my local branches, but my local repo is not always aware of any remote branches. To see what knowledge my local branch has of the remote branch index, adding the `-r` flag to `git branch` will return a list.
+Your local `.git/` directory will, of course, manage all your local branches, but your local repo is not always aware of any remote branches. To see what knowledge your local branch has of the remote branch index, adding the `-r` flag to `git branch` will return a list.
 
-    $ git branch -r
+```
+$ git branch -r
+```
 
-To keep my local repo 100% in sync with deleted remote branches, I make use of this command:
+To keep my local repo 100% in sync with deleted remote branches, you can use of this command:
 
-    $ git fetch -p
+```
+$ git fetch -p
+```
     
 The `-p` or `--prune` flag, after fetching, will remove any remote-tracking branches which no longer exist. 
 
