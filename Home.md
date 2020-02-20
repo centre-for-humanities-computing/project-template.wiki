@@ -3,19 +3,19 @@
 Best practice wiki for employees at the CHCAA.
 
 ```
-No, no, no, Mr. Wolf I will not let you commit."
+No, no, no, Mr. Wolf I will not accept your pull request.
 
-So he pulled,
+So he git pull-ed,
 
-and he pushed,
+and he git push-ed,
 
-and he pulled,
+and he git pull-ed,
 
-and he pushed,
+and he git push-ed,
 
-and he pulled,
+and he git pull-ed,
 
-and he pushed,
+and he git push-ed,
 
-and he pulled and he pushed but he did not merge
+and he git pull-ed and he git push-ed but he had not git branch-ed
 ```
