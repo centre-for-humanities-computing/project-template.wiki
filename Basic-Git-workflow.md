@@ -178,13 +178,15 @@ The `-p` or `--prune` flag, after fetching, will remove any remote-tracking bran
 
 ### Switching to a new remote feature branch ###
 
-Doing a `git pull` or `git fetch` will update my local repo's index of remote branches. As long as co-workers have pushed their branch, my local repo will have knowledge of that feature branch. 
+Doing a `git pull` or `git fetch` will update your local repo's index of remote branches. As long as co-workers have pushed their branch, your local repo will have knowledge of that feature branch. 
 
 By doing a `git branch` you will see a list of your local branches. By doing a `git branch -r` you will see a list of remote branches. 
 
 The process of making a remote branch a local branch to work on is easy, simply check out the branch.
 
-    $ git checkout new-remote-feature-branch
+```
+$ git checkout new-remote-feature-branch
+```
     
 This command will pull its knowledge of the remote branch and create a local instance to work on. 
 
@@ -196,23 +198,25 @@ When you have completed your update and prior to creating a pull request, you no
 
 It's here where there are two very different schools of thought. Some teams don't mind if you PULL the latest version from `master`, by simply doing the following. 
 
-    $ git pull origin master
+```
+$ git pull origin master
+```
     
 This will fetch and merge any changes on the remote repo into the local branch with all the changes, now allowing your feature branch able to be merged. This works for the purpose of merging, but it's kind of gross on the branch's history graph.
 
 Then there are teams who are not a fan of this process, simply because pulling from origin can really screw up the feature branch's history and make it harder to perform more advanced Git features if needed. So, in these situations, it's best to REBASE O_O.
 
-Rebasing a feature branch is not as scary as most make it seem.  All a rebase really is, is taking the updates of the feature branch and moving them to a new spot in the history as to be on top of the latest version of `master`. It's as if you just created that feature branch and made the updates. This creates a very consistent branch history that is easy to follow and easy to work within all situations. 
+Rebasing a feature branch is not as scary as most make it seem. All a rebase really is, is taking the updates of the feature branch and moving them to a new spot in the history as to be on top of the latest version of `master`. It's as if you just created that feature branch and made the updates. This creates a very consistent branch history that is easy to follow and easy to work within all situations. 
 
 To rebase your local feature branch off of the latest version of `master`, following these steps will be a guarantee every time. 
 
 ```
 $ git checkout master         /* ensure you are on the master branch
 $ git pull                                   /* pull the latest from the remote 
-$ git checkout my-feature-branch      /* checkout the feature branch
-$ git push origin my-feature-branch  /* update your copy in the repo
+$ git checkout some-feature-branch      /* checkout the feature branch
+$ git push origin som-feature-branch  /* update your copy in the repo
 $ git rebase master              /* rebase on the master branch
-$ git push origin my-feature-branch --force   /* force update the remote
+$ git push origin some-feature-branch --force   /* force update the remote
 ````
 
 And that's it. This process will ensure that you have the latest version of `master` then take the commits from your feature branch, temporarily unset them, move to the newest head of the `master` branch and then re-commit them. As long as there are no conflicts, there should be no issues. 
