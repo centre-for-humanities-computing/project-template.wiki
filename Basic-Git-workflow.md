@@ -235,15 +235,21 @@ When opening the file you will see a deliberate break in the file's content and 
 
 Once the conflict(s) is/are resolved, back in the command line you need to add this correction. 
 
-	$ git add .
+```
+$ git add .
+```
 
 Once the new updates are staged, you can't commit again as this process is inside a previous commit. So you need to continue with the rebase, like so:
 
-	$ git rebase --continue
+```
+$ git rebase --continue
+```
 
 If for any reason you get stuck inside a rebase that you simply can't make sense of, you can abort the rebase; 
 
-    $ git rebase --abort
+```
+$ git rebase --abort
+```
 
 As long as there are no other issues, the rebase will continue and then complete with an output of the updates. 
 
@@ -251,14 +257,14 @@ As long as there are no other issues, the rebase will continue and then complete
 
 The pull request is where the rubber meets the road. As stated previously, one of the key points of the feature branch workflow is that the developer who wrote the code does not merge the code with `master` until there has been through a peer review. Leveraging Github's pull request features, once you have completed the feature branch and pushed it to the repo, there will be an option to review the diff and create a pull request. 
 
-In essence, a pull request is a notification of the new code in an experience that allows a peer developer to review the individual updates within the context of the update. For example, if the update was on line 18 of `header.html`, then you will only see `header.html` and a few lines before and after line 18. 
+In essence, a pull request is a notification of the new code in an experience that allows a peer developer to review the individual updates within the context of the update. For example, if the update was on line 18 of `train.py`, then you will only see `train.py` and a few lines before and after line 18. 
 
 This experience also allows the peer reviewer to place a comment on any line within the update that will be communicated back to the editor of origin. This review experience really allows everyone on the team to be actively involved in each update.
 
 Once the reviewer has approved the editor's updates, the next step is to merge the code. While it used to be preferred to merge locally and push master, Git has really grown into this feature and I would argue today it is most preferred to simply use the GUI took in Github.
 
 Now the question is, how to merge? Github has three options; 
- Create a merge commit
+  Create a merge commit
 Squash and merge
 Rebase and merge
 
@@ -266,25 +272,25 @@ Creating a merge commit is ok, this will simply merge in the new feature branch 
 
 The squash and merge process is interesting as this will compact all the commits to this feature branch into a single commit to the `master` branch. This may or may not be an issue depending on how your team want's to preserve history. If you are a user of the Angular commits, you may not want to use this feature. 
 
-Lastly, there is the rebase and merge. Showing my preference for rebasing earlier, I am definitely a fan of this merge action. This will do exactly what I explained earlier. It will take all the commits of the feature branch and reset them to the latest head of the `master` branch. If you did a rebase on the feature branch prior to creating a pull request, this process will be seamless and in the end, the most healthy for the project's history.  
+Lastly, there is the rebase and merge. Showing my preference for rebasing earlier. This will take all the commits of the feature branch and reset them to the latest head of the `master` branch. If you did a rebase on the feature branch prior to creating a pull request, this process will be seamless and in the end, the most healthy for the project's history.  
 
 ## Shortcuts using aliases ##
 
-There are some steps in there that we should just be doing all the time. What about making a single command alias that will cycle through all these commands just so we know things are always in good shape? Yup, we can do that. 
+There are some steps in there that we should just be doing all the time. What about making a single command alias that will cycle through all these commands just so we know things are always in good shape?
 
 ### In Bash ##
 
 Using Git and Bash is like using a zipper and pants. They just go together. Creating a Bash alias is extremely simple. From your Terminal, enter
 
-    $ open ~/.bash_profile
+```
+$ open ~/.bash_profile
+```
     
 This will open a hidden file in a default text editor. If you have a shortcut command for opening in an editor like Sublime Text or VS Code, use that to open the file. In the file add the following:
 
-    alias refresh="git checkout master && dskil && git pull && git fetch -p"
-    
-The alias `dskil` is useful for removing annoying `.DS_Store` files. You should have a `.gitignore` file that keeps these out of version control, but I like to keep a clean house too. To make that work, add the following:
-    
-    alias dskil="find . -name '*.DS_Store' -type f -delete"
+```
+alias refresh="git checkout master && git pull && git fetch -p"
+``` 
 
 With this in your `.bash_profile`, you simply need to enter `refresh` in the command line and POW! 
 
