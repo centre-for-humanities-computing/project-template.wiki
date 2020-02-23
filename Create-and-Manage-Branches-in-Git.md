@@ -81,3 +81,8 @@ If you want create a new branch:
 ```sh
 $ git branch <name_of_your_new_branch>
 ```
+
+If you want to remove stale branches (e.g., remotes that remain locally after accepted pull request):
+```
+$ git remote prune origin
+```
